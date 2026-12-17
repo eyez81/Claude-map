@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת Claude</title>
+<meta name="claude:search" content="מדריך אינטראקטיבי בעברית לכל הממשק של Claude: 25 יכולות בחמש קומות שוות, מצ׳אט ומודלים דרך פרויקטים, סקילים, קונקטורים ופלגינים ועד Duet ו-Claude Code. לכל יכולת כרטיס עם איור של המקום בממשק, מתי להשתמש, איך נכנסים ודוגמאות להעתקה, ולכלים הכבדים מדריך מעמיק בלשוניות. כולל מדריך להגדרות בצורת חלון הגדרות, אשף בחירה לפי מטרה, השוואת מושגים, תרחישים למורים וחידון.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#efebe6);--mute:light-dark(#5d5853,#a8a199);--panel:light-dark(#fff,#221f1c);--line:light-dark(#cfcac3,#3a3531);--acc:light-dark(#c8371e,#ff6b4f);--soft:light-dark(#f4f1ed,#2b2724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px)}
+a{color:var(--acc)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin-inline:auto}
+.lead{color:var(--mute);max-width:70ch;margin:10px 0 0}
+.scroll{overflow-x:auto}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink)}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--bg)}
+header .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:8px 0 0;opacity:.8;max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#q{width:min(320px,100%);height:46px;border-radius:10px;border:0;padding:0 14px;font-size:16px;background:var(--bg);color:var(--ink)}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px}
+.pbar{width:120px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--bg) 30%,transparent);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+nav.links{display:flex;gap:6px;padding-block:12px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);margin-top:20px}
+nav.links a{flex:1 0 auto;text-align:center;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
+nav.links a:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1>מפת Claude</h1>
+      <p>25 יכולות בחמש קומות. לחצו על יכולת כדי לראות איפה היא נמצאת בממשק, מתי כדאי להשתמש בה, איך נכנסים ומה לכתוב.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="חיפוש: סקיל, זיכרון, מצגת…" aria-label="חיפוש יכולת">
+      <div class="prog"><span id="ptxt">0 מתוך 25 נלמדו</span><span class="pbar"><i id="pfill"></i></span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="links scroll" aria-label="ניווט בעמוד">
+      <a href="#map">המפה</a><a href="#prefs">מדריך הגדרות</a><a href="#wizard">מה לבחור?</a><a href="#compare">ארבעה מושגים</a><a href="#scenarios">תרחישים</a><a href="#quiz">חידון</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1100px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.building{display:grid;gap:10px;margin-top:20px}
+.roof{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);padding:0 4px}
+.layer{display:grid;grid-template-columns:120px repeat(5,minmax(0,1fr));gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px}
+.layer .lh{border-radius:9px;padding:10px 12px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.layer .lh b{font-size:26px;line-height:1}
+.layer .lh span{font-size:15px;font-weight:700;margin-top:4px}
+.layer .lh small{font-size:13px;opacity:.85;line-height:1.3}
+.tile{height:84px;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;position:relative;line-height:1.2}
+.tile b{font-weight:700;font-size:15px}
+.tile small{font-size:13px;color:var(--mute);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr}
+.tile:hover{border-color:var(--ink)}
+.tile[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile[aria-pressed=true] small{color:inherit;opacity:.7}
+.tile .dn{position:absolute;top:7px;inset-inline-end:7px;width:8px;height:8px;border-radius:50%;background:var(--acc);display:none}
+.tile.done .dn{display:block}
+.tile.dim{opacity:.25}
+@media(max-width:640px){
+ .layer{grid-template-columns:minmax(0,1fr)}
+ .layer .lh{flex-direction:row;align-items:center;gap:10px}
+ .layer .lh small{margin-inline-start:auto}
+ .tile{height:48px;flex-direction:row;justify-content:space-between;padding-inline:14px}
+}
+.nores{color:var(--mute);display:none}
+</style>
+<section id="map" class="band">
+  <div class="wrap mapgrid">
+    <div>
+      <h2>חמש קומות, חמש יכולות בכל קומה</h2>
+      <p class="lead">מתחילים בקומה הנמוכה שעושה את העבודה. עולים קומה רק כשחוזרים על אותו דבר שוב ושוב, או כשרוצים ש-Claude יעבוד לבד.</p>
+      <div class="building" id="building"></div>
+      <p class="nores" id="nores">לא נמצאה יכולת. נסו מילה אחרת.</p>
+    </div>
+    <div id="cardwrap"></div>
+  </div>
+</section>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,26px);position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:1100px){.card{position:static;max-height:none}}
+.card .tag{display:inline-block;font-size:14px;color:#fff;padding:3px 10px;border-radius:6px}
+.card .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.card .en{color:var(--mute);font-size:15px;direction:ltr}
+.card h3{font-size:clamp(26px,3vw,34px)}
+.card .what{font-size:17.5px;margin:12px 0 0}
+.mock{margin:16px 0 0;background:var(--soft);border-radius:12px;padding:10px}
+.mock svg{display:block;width:100%;height:auto;direction:ltr}
+.mock svg text{direction:ltr;unicode-bidi:normal}
+.mock figcaption{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px}
+.mock figcaption b{color:var(--acc)}
+.mock figcaption span{color:var(--mute);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.two>div{background:var(--soft);border-radius:10px;padding:12px 14px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card ul,.card ol{margin:0;padding-inline-start:20px}
+.card li{margin:3px 0}
+.sec{margin-top:16px}
+.ex{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0}
+.ex p{margin:0;flex:1}
+.ex.cmd p{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;overflow-wrap:anywhere}
+.cp{flex:none;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.tip{border-inline-start:4px solid var(--acc);padding:6px 12px;margin-top:16px}
+.deep{margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}
+.deep h4{font-size:19px}
+.dtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.dtabs button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-size:14.5px;font-weight:500;padding:4px 6px}
+.dtabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dpane{background:var(--soft);border-radius:10px;padding:12px 14px}
+.dpane p{margin:0 0 8px}
+.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.m-win{fill:var(--panel);stroke:var(--line)}
+.m-side{fill:var(--soft)}
+.m-box{fill:var(--soft);stroke:var(--line)}
+.m-txt{fill:var(--ink);font:12px Rubik,Arial,sans-serif}
+.m-mut{fill:var(--mute);font:11px Rubik,Arial,sans-serif}
+.m-bar{fill:var(--line)}
+.m-hi{fill:none;stroke:var(--acc);stroke-width:3}
+.m-dot{fill:var(--acc)}
+.m-pulse{fill:none;stroke:var(--acc);stroke-width:2;animation:pl 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+</style>
+
+<style>
+#prefs{background:var(--panel)}
+.swin{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--bg);min-height:560px}
+@media(max-width:800px){.swin{grid-template-columns:minmax(0,1fr)}}
+.slist{background:var(--soft);padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start;border-inline-end:1px solid var(--line)}
+@media(max-width:800px){.slist{grid-template-columns:repeat(3,minmax(0,1fr));border-inline-end:0;border-bottom:1px solid var(--line)}}
+@media(max-width:480px){.slist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slist button{min-height:44px;text-align:start;border:0;border-radius:8px;background:transparent;padding:6px 12px;display:flex;flex-direction:column;line-height:1.25}
+.slist button small{color:var(--mute);font-size:13px}
+.slist button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.slist button[aria-selected=true] small{color:inherit;opacity:.7}
+.sbody{padding:clamp(16px,2.4vw,28px)}
+.sbody h3{font-size:clamp(24px,3vw,32px)}
+.sbody .sp{color:var(--mute);margin:8px 0 16px;max-width:70ch}
+.sbody table{border-collapse:collapse;width:100%;background:var(--panel);border-radius:12px;overflow:hidden}
+.sbody th,.sbody td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+.sbody th{background:var(--soft)}
+.sbody td:first-child{font-weight:700;direction:ltr;text-align:left;white-space:nowrap}
+@media(max-width:600px){.sbody td:first-child{white-space:normal}}
+.rec{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.rec.on{background:#1f8a4c;color:#fff}.rec.off{background:var(--acc);color:#fff}
+.howto{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.howto{grid-template-columns:minmax(0,1fr)}}
+.howto div{background:var(--soft);border-radius:12px;padding:14px}
+.howto b{display:block;font-size:24px;color:var(--acc)}
+</style>
+<section id="prefs" class="band">
+  <div class="wrap">
+    <h2>מדריך הגדרות</h2>
+    <p class="lead">12 אזורים בחלון ההגדרות. ההמלצה בכל שורה מתאימה למורה שעובד עם Claude כל יום. שמות האפשרויות מופיעים באנגלית, כמו שהם בממשק.</p>
+    <div class="howto">
+      <div><b>1</b>לוחצים על השם או על ראשי התיבות בפינה התחתונה של התפריט הצדדי</div>
+      <div><b>2</b>בוחרים Settings מהתפריט שנפתח</div>
+      <div><b>3</b>בוחרים אזור ברשימה, כמו כאן למטה</div>
+    </div>
+    <div class="swin">
+      <div class="slist" id="slist" role="tablist" aria-label="אזורי ההגדרות"></div>
+      <div class="sbody" id="sbody"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:900px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.goal{min-height:60px;text-align:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:500}
+.goal[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.ans{margin-top:20px;background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+@media(max-width:600px){.ans{grid-template-columns:minmax(0,1fr)}}
+.ans b{font-size:clamp(24px,3vw,32px);display:block;line-height:1.1}
+.ans p{margin:8px 0 0;opacity:.85}
+.ans .btn{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<section id="wizard" class="band">
+  <div class="wrap">
+    <h2>מה אני רוצה לעשות?</h2>
+    <p class="lead">בחרו מטרה ותקבלו את הכלי המתאים, עם הסבר קצר למה.</p>
+    <div class="goals" id="goals"></div>
+    <div class="ans" id="ans"></div>
+  </div>
+</section>
+
+<style>
+#compare{background:var(--panel)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
+.f4{background:var(--bg);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.f4 .big{font-size:40px;font-weight:800;color:var(--acc);line-height:1}
+.f4 h3{font-size:24px;margin-top:8px}
+.f4 .q{font-weight:700;margin-top:10px}
+.f4 p{margin:6px 0 12px;flex:1}
+.ctab{border-collapse:collapse;width:100%;margin-top:20px;background:var(--bg);border-radius:12px;overflow:hidden}
+.ctab th,.ctab td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top;width:33.33%}
+.ctab th{background:var(--soft)}
+</style>
+<section id="compare" class="band">
+  <div class="wrap">
+    <h2>ארבעה מושגים שמבלבלים את כולם</h2>
+    <p class="lead">פרויקט, סקיל, קונקטור ופלגין נשמעים דומים, אבל כל אחד עונה על שאלה אחרת.</p>
+    <div class="four" id="four"></div>
+    <div class="scroll">
+      <table class="ctab stack">
+        <thead><tr><th>מה צריך</th><th>הכלי</th><th>דוגמה</th></tr></thead>
+        <tbody id="ctab"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+#scenarios{background:var(--ink);color:var(--bg)}
+#scenarios .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.scs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:900px){.scs{grid-template-columns:minmax(0,1fr)}}
+.sc{border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:16px}
+.sc h3{font-size:19px;font-weight:700}
+.sc .steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sc .steps button{min-height:36px;border-radius:8px;border:0;background:var(--acc);color:#fff;padding:4px 10px;font-size:14px}
+.sc .steps span{align-self:center;opacity:.6}
+.order{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.order{grid-template-columns:minmax(0,1fr)}}
+.order div{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:12px;padding:14px}
+.order b{display:block;font-size:26px;color:var(--acc)}
+</style>
+<section id="scenarios" class="band">
+  <div class="wrap">
+    <h2>תרחישים מהעבודה של מורה ומפתח</h2>
+    <p class="lead">כך השכבות מתחברות במשימות אמיתיות. לחיצה על כלי פותחת את הכרטיס שלו.</p>
+    <div class="scs" id="scs"></div>
+    <h3 style="margin-top:36px;font-size:24px">סדר עבודה מומלץ למשימה חדשה</h3>
+    <div class="order">
+      <div><b>1</b>מתחילים בצ׳אט רגיל ומתארים מה רוצים</div>
+      <div><b>2</b>חוזרים לנושא? פותחים פרויקט</div>
+      <div><b>3</b>חוזרים על אותה שיטה? הופכים לסקיל</div>
+      <div><b>4</b>צריך מידע מאפליקציה? מחברים קונקטור</div>
+      <div><b>5</b>זה קבוע בלוח הזמנים? משימה מתוזמנת</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin:20px auto 0;max-width:760px}
+.quiz .qn{color:var(--mute);font-size:14px}
+.quiz h3{font-size:22px;font-weight:700;margin:6px 0 14px;line-height:1.3}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:start;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.opt.ok{border-color:#1f8a4c;box-shadow:inset 0 0 0 2px #1f8a4c}
+.opt.bad{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.fb{margin-top:12px;min-height:1.6em}
+.qnav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+#quiz h2,#quiz .lead{text-align:center;margin-inline:auto}
+</style>
+<section id="quiz" class="band">
+  <div class="wrap">
+    <h2>חידון: איזה כלי מתאים?</h2>
+    <p class="lead">שמונה שאלות קצרות כדי לבדוק שההבדלים ברורים.</p>
+    <div class="quiz" id="qz"></div>
+  </div>
+</section>
+
+<style>
+#sources{background:var(--panel);font-size:15px}
+#sources ul{columns:2 280px;padding-inline-start:20px;margin:14px 0 0}
+#sources li{margin:4px 0;break-inside:avoid}
+#sources .note{color:var(--mute);margin-top:16px}
+</style>
+<footer id="sources" class="band">
+  <div class="wrap">
+    <h2 style="font-size:26px">מקורות ועדכניות</h2>
+    <ul>
+      <li><a href="https://support.claude.com">מרכז העזרה של Claude</a></li>
+      <li><a href="https://support.claude.com/en/articles/12512176">מה הם סקילים</a></li>
+      <li><a href="https://claude.com/docs/extend/overview">קונקטורים, סקילים ופלגינים</a></li>
+      <li><a href="https://claude.com/docs/plugins/overview">פלגינים</a></li>
+      <li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claudes-capabilities">שימוש בקונקטורים</a></li>
+      <li><a href="https://support.claude.com/en/articles/9519177">פרויקטים</a></li>
+      <li><a href="https://support.claude.com/en/articles/11817273-how-to-update-your-claude-memory">זיכרון</a></li>
+      <li><a href="https://support.claude.com/en/articles/12260368">צ׳אט אינקוגניטו</a></li>
+      <li><a href="https://support.claude.com/en/articles/10185728">הוראות אישיות (Instructions)</a></li>
+      <li><a href="https://support.claude.com/en/articles/11095361">חיפוש, חשיבה מורחבת ו-Research</a></li>
+      <li><a href="https://code.claude.com/docs/en/overview">Claude Code – תיעוד</a></li>
+      <li><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Claude Duet</a></li>
+      <li><a href="https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/">Explore (TechCrunch)</a></li>
+      <li><a href="https://signaldrifts.substack.com/p/claude-chat-basics-part-2">סקירת חלון ההגדרות</a></li>
+    </ul>
+    <p class="note">נכון לדצמבר 2026. האיורים של הממשק הם סכמטיים ונועדו להראות איפה נמצא כל דבר, ולא צילומי מסך מדויקים. שמות תפריטים וזמינות לפי תוכנית (Free, Pro, Max, Ultra, Team, Enterprise) משתנים לעיתים קרובות.</p>
+  </div>
+</footer>
+
+<script>
+{
+const L=[
+ {n:1,name:"שיחה",sub:"שואלים ומקבלים",c:"#6b6560"},
+ {n:2,name:"תוצרים",sub:"דברים שנשמרים",c:"#8a5a3c"},
+ {n:3,name:"הקשר",sub:"Claude מכיר אותך",c:"#3d6b8a"},
+ {n:4,name:"הרחבות",sub:"מלמדים ומחברים",c:"#2f7a55"},
+ {n:5,name:"סוכנים",sub:"עובד לבד",c:"#c8371e"}
+];
+const F=[
+ {id:"chat",l:1,t:"צ׳אט",name:"צ׳אט רגיל",en:"Chat",m:["main","newchat"],w:"New chat בתפריט הצדדי",what:"השיחה הבסיסית: כותבים בקשה בשפה רגילה ו-Claude עונה, מסביר, מנסח או בונה. הוא מחליט לבד באילו כלים להשתמש.",when:["שאלה, הסבר או ניסוח","בדיקת רעיון מהירה","התחלה של כל משימה חדשה"],not:"כשמסבירים שוב ושוב את אותו הקשר. אז עדיף פרויקט או זיכרון.",how:["נכנסים ל-claude.ai או לאפליקציה","לוחצים New chat","כותבים מה רוצים, כמה שיותר מפורט"],ex:["תסביר לתלמידי כיתה ט׳ מה זה שיפוע של ישר, עם דוגמה מהחיים","תנסח מייל קצר להורים על מבחן ביום ראשון"],tip:"בקשה טובה כוללת: למי זה מיועד, באיזה פורמט, באיזה אורך, ודוגמה למה שאהבתם."},
+ {id:"models",l:1,t:"מודלים",name:"מודלים ומאמץ",en:"Models & effort",m:["main","model"],w:"בורר המודל בשורת ההקלדה",what:"בוחרים איזה מודל עונה ועד כמה הוא חושב. Opus חזק לעבודה מורכבת, Sonnet מהיר ויעיל, Haiku קל ומהיר, ו-Fable הוא הדור החזק החדש בחלק מהתוכניות. חשיבה מורחבת נותנת ל-Claude זמן לחשוב לפני שהוא עונה.",when:["בעיה מתמטית או לוגית קשה","ניפוי באגים בקוד","תכנון או ניתוח מכמה זוויות"],not:"שאלה פשוטה או ניסוח קצר. זה רק מאט ומבזבז מכסה.",how:["לוחצים על שם המודל בשורת ההקלדה","בוחרים מודל","מגבירים מאמץ או מפעילים חשיבה מורחבת לפי הצורך"],ex:["תפתור ותסביר שלב אחר שלב: מצא את נקודות הקיצון של f(x)=x³−3x"],tip:"התשובות שטחיות? עברו למודל חזק יותר. רוצים לחסוך במכסה? מודל קל יותר."},
+ {id:"search",l:1,t:"חיפוש ברשת",name:"חיפוש ברשת",en:"Web search",m:["plus","websearch"],w:"נדלק לבד, או מתפריט ה-+",what:"Claude מחפש באינטרנט מידע עדכני ומצרף מקורות. בדרך כלל הוא נדלק לבד כשצריך.",when:["חדשות ואירועים אחרונים","מחיר, גרסה אחרונה, מי מכהן בתפקיד","בדיקה שמשהו עדיין נכון היום"],not:"ידע קבוע כמו הגדרות, היסטוריה או מתמטיקה.",how:["פשוט שואלים. Claude מחפש כשצריך","אפשר לבקש במפורש: ״תחפש ברשת…״"],ex:["מה חדש בתוכנית הלימודים במתמטיקה לחטיבה העליונה השנה? תצרף מקורות"],tip:"תמיד אפשר לבקש קישור למקור ולבדוק בעצמכם."},
+ {id:"research",l:1,t:"Research",name:"Research",en:"Deep research",m:["plus","research"],w:"Research בתפריט ה-+",what:"מחקר מעמיק: Claude מריץ עשרות חיפושים, משווה מקורות וכותב דוח מסודר עם הפניות. לוקח כמה דקות.",when:["השוואת כלים או מוצרים","סקירת ספרות או מחקרים","הכנת כתבה או מסמך רקע"],not:"שאלה עם תשובה אחת. חיפוש רגיל מהיר יותר.",how:["מפעילים Research מתפריט ה-+","כותבים שאלת מחקר ברורה עם היקף","ממתינים לדוח"],ex:["תשווה 5 כלי AI ליצירת מבחנים למורים: מחיר, עברית, פרטיות, יתרונות וחסרונות"],tip:"ציינו מקורות רצויים או לא רצויים ואת המבנה שאתם רוצים לדוח."},
+ {id:"voice",l:1,t:"קול",name:"מצב קול",en:"Voice mode",m:["main","voice"],w:"סמל הקול בשורת ההקלדה",what:"שיחה בקול עם Claude באפליקציה בטלפון, גם ב-CarPlay. את השפה, הקול והמהירות קובעים ב-Settings ← Capabilities ← Voice.",when:["חשיבה בקול בדרך","תרגול שפה או הכנה לבגרות בעל פה","כשהידיים עסוקות"],not:"כשצריך קוד, טבלה או מסמך מסודר.",how:["פותחים את האפליקציה","לוחצים על סמל הקול","מדברים"],ex:["תשאל אותי שאלות על חוקי חזקות ותגיד לי אם עניתי נכון"],tip:"מצוין להכנת שיעור בנסיעה: מדברים, ובסוף מבקשים סיכום כתוב."},
+
+ {id:"artifacts",l:2,t:"ארטיפקטים",name:"ארטיפקטים",en:"Artifacts",m:["artifact","panel"],w:"נפתח בחלונית לצד השיחה",what:"תוצר ש-Claude בונה ונשמר אצלכם: עמוד עם קישור משלו, פרטי עד שאתם משתפים. אפשר לחזור, לבקש שינויים, לערוך ולהוריד, ואפילו להתקין כאפליקציה במחשב (Mac, Windows).",when:["משהו שתרצו לשמור, לערוך או לשתף","אפליקציה, משחק או מחשבון קטן (HTML)","כל תוצר שתחזרו אליו"],not:"הסבר חד-פעמי. תשובה בצ׳אט מספיקה.",how:["מבקשים את התוצר: ״תבנה לי…״","הכרטיס מופיע בשיחה עם קישור","משתפים מכפתור Share בעמוד"],ex:["תבנה לי אפליקציה אינטראקטיבית לתרגול משוואות ממעלה ראשונה, עם משוב לכל שלב"],tip:"לשינוי פשוט כותבים בשיחה מה לתקן. אין צורך להתחיל מחדש."},
+ {id:"types",l:2,t:"תוצרים מוכנים",name:"Docs, Sheets, Slides",en:"Docs · Sheets · Slides",m:["artifact","panel"],w:"נפתח כעורך לצד השיחה",what:"סוגים מוכנים של ארטיפקטים עם עורך משלהם: Docs למסמכים (ייצוא ל-Word ו-PDF), Sheets לגיליונות עם נוסחאות (ייצוא ל-Excel) ו-Slides למצגות (ייצוא ל-PowerPoint ו-PDF).",when:["מדריך, מכתב, תוכנית, דף עבודה","מעקב ציונים, תקציב, רשימה","מצגת לשיעור או להרצאה"],not:"כשצריך לערוך קובץ קיים. אז מעלים אותו ומבקשים לערוך אותו בפורמט שלו.",how:["מבקשים ״מסמך״, ״גיליון״ או ״מצגת״","Claude בוחר את הסוג המתאים","עורכים ישירות או מבקשים שינויים"],ex:["תכין מצגת של 10 שקופיות על התפלגות נורמלית לכיתה י׳ 3 יח״ל","תבנה גיליון מעקב ציונים עם ממוצע משוקלל"],tip:"צריכים דווקא קובץ PowerPoint או Word? כתבו את שם הפורמט במפורש."},
+ {id:"design",l:2,t:"עיצוב ולוח",name:"Design ו-Whiteboard",en:"Design · Whiteboard · Data",m:["artifact","panel"],w:"נפתח כקנבס לצד השיחה",what:"Design הוא קנבס לעיצובים: פוסטרים, הזמנות, מסכי אפליקציה. Whiteboard הוא לוח לבן משותף לרעיונות וחיצים. Data מציג גרפים ומספרים כדשבורד.",when:["פוסטר לאירוע בית ספרי","סיעור מוחות או מפת רעיונות","תצוגת נתונים בגרפים"],not:"הסבר חזותי קצר. Claude יכול לצייר תרשים ישר בשיחה.",how:["מבקשים ״תעצב…״, ״תשים על לוח לבן…״ או ״דשבורד…״","עורכים על הקנבס או מבקשים שינויים"],ex:["תעצב פוסטר לערב חנוכה של שכבת ט׳","תשים על לוח לבן את מבנה סדרת היישומונים לגאומטריה ז׳-ח׳"],tip:"לעיצוב קבוע (צבעים, פונט) יש גם סוג Design System, שנשמר ב-Settings ← Capabilities."},
+ {id:"visuals",l:2,t:"ויזואלים",name:"ויזואלים בשיחה",en:"Inline visuals",m:["main","composer"],w:"כותבים ״תראה לי״ בשורת ההקלדה",what:"כשמבקשים ״תראה לי״ או ״תצייר תרשים״, Claude מצייר תרשים, גרף או ווידג׳ט קטן ישר בתוך השיחה.",when:["להבין תהליך או מבנה","להשוות מספרים בגרף","הסבר מהיר עם תמונה"],not:"כשרוצים לשמור או לשתף. אז מבקשים ארטיפקט.",how:["כותבים ״תראה לי״, ״תצייר״ או ״תעשה גרף״","ההגדרה Charts and diagrams נמצאת ב-Settings ← Capabilities"],ex:["תצייר תרשים של הקשר בין f, f׳ ו-f״"],tip:"אהבתם את התרשים? בקשו ״תשמור את זה כארטיפקט״."},
+ {id:"explore",l:2,t:"Explore",name:"Explore",en:"Explore · beta",m:["explore","make"],w:"claude.ai/explore ← Make your own",what:"עמוד חדש (בטא, מ-9 בדצמבר 2026) לגילוי ארטיפקטים שאנשים שיתפו: כלים, דשבורדים, מחשבונים, מעקבי משימות. לוחצים Make your own, מקבלים עותק פרטי ואומרים ל-Claude מה לשנות.",when:["השראה: מה אחרים בונים עם Claude","כלי מוכן שרק צריך להתאים","בארגון בתוכנית Team או Enterprise: למצוא כלים שעמיתים כבר בנו"],not:"כשהכלי שאתם צריכים ספציפי מאוד. מהר יותר לבקש אותו ישירות.",how:["נכנסים ל-claude.ai/explore (בווב או בדסקטופ)","גוללים ובוחרים ארטיפקט","לוחצים Make your own ומבקשים שינויים"],ex:["(אחרי Make your own) תתאים את הכרטיס לחתימה לסוף שנה בבית הספר, בעברית ובצבעים של הרשת"],tip:"אפשר לגלוש בעמוד הציבורי גם בלי חשבון, אבל כדי ליצור עותק צריך חשבון. בתוכנית Team או Enterprise לארגון יש עמוד Explore משלו, ומנהלים יכולים להציג בראש העמוד את הכלים השימושיים. מנויי Ultra יכולים לתבוע פרופיל ציבורי."},
+
+ {id:"projects",l:3,t:"פרויקטים",name:"פרויקטים",en:"Projects",m:["main","projects"],w:"Projects בתפריט הצדדי",what:"תיקייה לנושא אחד: קבצים, הוראות וזיכרון שחלים על כל שיחה בתוכה. זמין גם בחינם (עד 5 פרויקטים).",when:["כיתה או מקצוע מסוים","חוברת בגרות שעובדים עליה שבועות","שיתוף פעולה עם צוות או חברה"],not:"שאלה חד-פעמית. ושיטת עבודה שתרצו בכל מקום מתאימה יותר לסקיל.",how:["Projects בתפריט הצדדי (claude.ai/projects)","+ New Project","מעלים קבצים לידע ומוסיפים הוראות","פותחים שיחות מתוך הפרויקט"],ex:["הוראות פרויקט: ״כל תשובה בעברית, ברמת 3 יח״ל, עם תרגיל לדוגמה בסוף״"],tip:"לכל פרויקט זיכרון משלו. בעמוד הפרויקט אפשר להפריד אותו לגמרי מהזיכרון הכללי."},
+ {id:"memory",l:3,t:"זיכרון",name:"זיכרון",en:"Memory",m:["settings","yourclaude"],w:"Settings ← Your Claude",what:"Claude שומר עובדות יציבות עליכם: מי אתם, על מה אתם עובדים ואיך אתם אוהבים לקבל תשובות. ככה לא צריך להסביר מחדש בכל שיחה.",when:["כדי ש-Claude יכיר את התפקיד והסגנון שלכם","העדפות קבועות: ״קוד מלא, צעד אחר צעד״"],not:"מידע רגיש. ולנושא אחד מוגדר עדיף פרויקט.",how:["אומרים ״תזכור ש…״ או ״תשכח את…״","Settings ← Your Claude ← Memory ← Open כדי לראות ולערוך","לשיחה אחת בלי זיכרון: תפריט ה-+ ← Memory"],ex:["תזכור שאני מעדיף קוד מלא בקובץ HTML אחד"],tip:"Claude זוכר משהו לא נכון? תתקנו אותו בשיחה. ב-Your Claude אפשר גם לייבא זיכרון מכלי AI אחר."},
+ {id:"chatsearch",l:3,t:"חיפוש שיחות",name:"חיפוש בשיחות קודמות",en:"Chat search",m:["settings","yourclaude"],w:"Settings ← Your Claude",what:"כשכותבים ״כמו שעשינו אתמול״ או ״הפרויקט שלי״, Claude מחפש בשיחות הקודמות שלכם ומביא משם את ההקשר.",when:["להמשיך עבודה מאתמול","למצוא משהו שכבר נבנה או הוחלט"],not:"שיחות אינקוגניטו לא נכללות בחיפוש.",how:["מדליקים את Search and reference chats ב-Your Claude","כותבים בטבעיות: ״תמשיך את האפליקציה של המשוואות מאתמול״"],ex:["מה החלטנו על מבנה החידון בשיחה הקודמת?"],tip:"מילות מפתח ספציפיות (שם הפרויקט, הנושא) עוזרות לו למצוא."},
+ {id:"incognito",l:3,t:"אינקוגניטו",name:"צ׳אט אינקוגניטו",en:"Incognito",m:["main","ghost"],w:"אייקון רוח הרפאים בפינה העליונה",what:"שיחה שלא נשמרת בהיסטוריה ולא נכנסת לזיכרון. היא נפתחת מאייקון רוח הרפאים בשיחה חדשה.",when:["נושא פרטי","ניסוי חד-פעמי","הדגמה מול כיתה בלי לחשוף היסטוריה"],not:"כשרוצים לחזור לשיחה. היא נעלמת כשסוגרים.",how:["פותחים שיחה חדשה","לוחצים על אייקון רוח הרפאים","מסגרת כהה מסמנת שאתם באינקוגניטו"],ex:["(לפני הדגמה בכיתה) פותחים אינקוגניטו ומציגים בקשה לדוגמה"],tip:"תעתיקו כל דבר חשוב לפני שסוגרים. אי אפשר לשחזר."},
+ {id:"files",l:3,t:"קבצים",name:"קבצים ותמונות",en:"Uploads",m:["plus","files"],w:"Add files בתפריט ה-+",what:"מצרפים PDF, Word, Excel, תמונה, צילום מסך או קוד. Claude קורא, מסכם, מתקן ומחזיר קובץ באותו פורמט.",when:["סיכום מסמך ארוך","תיקון קובץ Word או Excel","קריאת צילום של דף עבודה או לוח"],not:"קבצים עם מידע אישי רגיש של תלמידים, בלי לחשוב פעמיים.",how:["לוחצים על + בשורת ההקלדה","בוחרים קובץ או גוררים אותו לחלון","כותבים מה לעשות איתו"],ex:["תתקן את שגיאות ההקלדה בקובץ המצורף ותחזיר אותו כ-Word","תהפוך את התמונה של הלוח לדף עבודה מסודר"],tip:"קובץ שמעלים לשיחה זמין רק בה. קבצים שחוזרים אליהם שמים בפרויקט."},
+
+ {id:"skills",l:4,t:"סקילים",name:"סקילים",en:"Skills",m:["customize","skills"],w:"Customize ← Skills",what:"״מתכון״ שמלמד את Claude לבצע משימה מסוימת בדיוק כמו שאתם רוצים. זו תיקייה עם קובץ הוראות (SKILL.md), ולפעמים גם סקריפטים ותבניות. Claude טוען אותו לבד כשהבקשה מתאימה.",when:["אותו תהליך עם אותם כללים שחוזר שוב ושוב","תוצאה עקבית בכל שיחה, גם מחוץ לפרויקט","יש מילת טריגר ברורה, כמו ״הערות לתעודה״"],not:"עובדות או קבצים על נושא אחד. זה התפקיד של פרויקט.",how:["Customize ← Skills כדי לראות, להפעיל ולהעלות","הכי קל: לבקש ״תהפוך את מה שעשינו לסקיל״","מאשרים את הכרטיס שמופיע בשיחה"],ex:["תהפוך את מה שעשינו עכשיו לסקיל לבניית משחקים לרשת אמית","תשפר את הסקיל של ההערות לתעודה: שיכתוב עד 300 תווים"],tip:"סקיל אחד למשימה אחת. תיאור חד: מתי להפעיל, ובעיקר מתי לא. דוגמה אחת שווה עשרה כללים. סקילים דורשים את Create and edit files ב-Capabilities."},
+ {id:"connectors",l:4,t:"קונקטורים",name:"קונקטורים",en:"Connectors · MCP",m:["customize","connectors"],w:"Customize ← Connectors",what:"חיבור של Claude לאפליקציה חיצונית, כדי לקרוא ממנה ולבצע בה פעולות: Google Drive, Gmail, יומן, Notion, Canva, GitHub ועוד. מבוסס על פרוטוקול פתוח בשם MCP.",when:["למצוא קובץ בדרייב ולעבוד עליו","לבדוק את היומן","לעצב בקנבה או לעדכן משימות"],not:"חיבור לשרת לא מוכר. קונקטור מותאם לא עבר בדיקה של Anthropic.",how:["Customize ← Connectors, או תפריט ה-+ בשיחה","בוחרים מהספרייה ומתחברים לחשבון","אפשר גם Add custom connector עם כתובת של שרת MCP"],ex:["תמצא בדרייב את המבחן בגאומטריה מהשנה שעברה ותכין גרסה ב׳","מה יש לי ביומן ביום חמישי?"],tip:"Claude רואה רק מה שאתם רשאים לראות באפליקציה. אפשר לבקש שישאל לפני כל פעולה."},
+ {id:"plugins",l:4,t:"פלגינים",name:"פלגינים",en:"Plugins",m:["customize","plugins"],w:"Customize ← Plugins",what:"חבילה שמאגדת כמה דברים יחד: סקילים, קונקטורים, פקודות שמפעילים בשם (כמו /morning) וסוכני-משנה. מתקינים פעם אחת ומקבלים את כל הסט, גם בצ׳אט וגם ב-Claude Code.",when:["שיטת עבודה שלמה: כמה סקילים עם החיבורים שלהם","ערכה לשיתוף עם צוות","פקודה קבועה שמפעילים בשם"],not:"סקיל בודד שרק אתם משתמשים בו. זה מיותר.",how:["Customize ← Plugins","בתפריט Add: Upload plugin, Add marketplace (מאגר GitHub) או Create with Claude","מפעילים ומכבים מאותו מקום"],ex:["ערכת ״צוות דיגיטלי אמית״: סקיל משחקים, סקיל בוטים ועיצוב אחיד"],tip:"סקיל הוא מתכון, קונקטור הוא מפתח למחסן, ופלגין הוא ערכה שלמה באריזה אחת."},
+ {id:"browser",l:4,t:"דפדפנים",name:"דפדפנים",en:"Chrome · built-in · cloud",m:["browser","panel"],w:"חלונית Claude בתוך הדפדפן",what:"כשאין קונקטור, Claude עובד באתר כמו אדם: לוחץ, ממלא טפסים וקורא דפים. Claude in Chrome הוא הכרום שלכם עם ההתחברויות, הדפדפן המובנה הוא חלונית באפליקציית הדסקטופ, ודפדפן הענן רץ אצל Anthropic.",when:["מערכת בית ספרית בלי קונקטור","מילוי טופס ארוך","קריאת דף שדורש התחברות"],not:"תשלומים, סיסמאות ומספרי כרטיס. את אלה Claude לא מקליד.",how:["מבקשים: ״תיכנס לאתר X ותעשה Y״","לכרום: מתקינים את התוסף Claude in Chrome","את דפדפן ברירת המחדל קובעים ב-Settings ← Capabilities ← Preferred browser"],ex:["תיכנס לאתר ותמלא את טופס ההרשמה לכנס לפי הפרטים ששלחתי"],tip:"פעולות רגישות כמו שליחה, קנייה או מחיקה תמיד דורשות אישור שלכם."},
+ {id:"office",l:4,t:"כלים אחרים",name:"Claude בכלים אחרים",en:"Office · Google · Widgets",m:["browser","panel"],w:"תוסף בתוך הכלי עצמו",what:"Claude זמין גם בתוך כלים קיימים: Claude ב-Excel, PowerPoint ו-Word, Claude ב-Google Workspace, וווידג׳טים למסך הבית בטלפון (בטא).",when:["עבודה על קובץ שכבר פתוח ב-Office","ספירה לאחור או רשימה במסך הבית"],not:"כשמתחילים מאפס. בצ׳אט קל יותר.",how:["מתקינים את התוסף המתאים","לווידג׳ט: מבקשים מ-Claude באפליקציה ״תבנה לי ווידג׳ט…״"],ex:["(בטלפון) תבנה לי ווידג׳ט שסופר ימים עד הבגרות"],tip:"הווידג׳טים בבטא ודורשים Pro, Max או Ultra."},
+
+ {id:"tasks",l:5,t:"משימות",name:"משימות ארוכות",en:"Long tasks",m:["main","composer"],w:"מתארים את כל המשימה בשורת ההקלדה",what:"נותנים משימה שלמה, ו-Claude מפרק אותה לשלבים ועובד במחשב משלו בענן: מריץ קוד, בונה קבצים ומחפש. הוא ממשיך גם כשאתם לא מול המסך, ורשימת משימות בצד מראה מה נעשה.",when:["בנייה של אפליקציה או מסמך גדול","ניתוח קובץ נתונים והכנת דוח","כמה תוצרים בבת אחת"],not:"שאלה קצרה. זה מרגיש כבד בלי סיבה.",how:["מתארים את התוצאה הסופית, לא רק את הצעד הראשון","אפשר לצאת ולחזור, גם ממכשיר אחר"],ex:["תנתח את קובץ הציונים, תמצא תלמידים בסיכון ותכין דוח לרכזת"],tip:"תגידו מראש: ״תשאל אותי לפני החלטות גדולות״ או ״תחליט לבד ותסמן מה הנחת״."},
+ {id:"scheduled",l:5,t:"מתוזמנות",name:"משימות מתוזמנות",en:"Scheduled",m:["main","composer"],w:"כותבים בשיחה מה ומתי",what:"משימה שרצה לבד בזמן קבוע, כל פעם בשיחה חדשה. פשוט כותבים בצ׳אט מה ומתי.",when:["סיכום שבועי של חדשות","תזכורת לבדוק משהו","דוח קבוע בכל בוקר"],not:"משימה שתלויה בשיחות קודמות. משימה מתוזמנת לא יכולה לחפש בהן.",how:["כותבים: ״כל יום ראשון ב-7 תסכם לי…״","Claude יוצר משימה ומציין אם היא תרוץ אוטומטית או תבקש אישור","התראות עליה מגדירים ב-Settings ← Notifications"],ex:["כל יום ראשון ב-7:00 תסכם לי את חדשות ה-AI החשובות של השבוע, עם קישורים"],tip:"כתבו את המשימה כך שתהיה מובנת בלי הקשר. כל הרצה מתחילה מאפס."},
+ {id:"desktop",l:5,t:"דסקטופ",name:"דסקטופ ושליטה במחשב",en:"Desktop · computer use",m:["plus","folder"],w:"Add folder בתפריט ה-+ (בדסקטופ)",what:"דרך אפליקציית הדסקטופ, Claude יכול לעבוד על תיקיות שחיברתם במחשב שלכם, ואפילו לראות את המסך ולהפעיל אפליקציות (שליטה במחשב).",when:["סידור קבצים בתיקייה","עבודה על פרויקט קוד מקומי","משימה באפליקציה שולחנית"],not:"מחיקת קבצים בלי לבדוק. מחיקה דורשת אישור נפרד.",how:["מתקינים את אפליקציית Claude לדסקטופ","בשיחה: + ← Add folder","שליטה במחשב מפעילים ב-Settings ← Capabilities ← Enable computer use"],ex:["תעבור על תיקיית המבחנים ותשנה את שמות הקבצים לפי כיתה ותאריך"],tip:"אחרי שחיברתם תיקייה, אפשר לבקש עליה עבודה גם מהטלפון."},
+ {id:"duet",l:5,t:"Duet",name:"Claude Duet",en:"Claude Duet",m:["duet","brief"],w:"אפליקציה נפרדת, או claude.ai/duet",what:"אפליקציה נפרדת שבה Claude פועל כסוכן עבודה יוזם: הוא פונה אליכם ראשון. הוא עוקב אחרי המייל, היומן והצ׳אטים המחוברים, שולח תדריך בוקר, מציע פעולות ומשלים משימות ברקע במחשב ובדפדפן משלו בענן.",when:["הרבה מיילים ופגישות, וקשה לדעת מה דחוף","עבודה גדולה שמישהו צריך לעקוב אחריה","מעקב אחרי התחייבויות ושיתופי פעולה"],not:"שאלה או בנייה עכשיו. צ׳אט רגיל מספיק, ו-Duet צורך מכסה גם כשהוא בודק ברקע.",how:["מורידים את Claude Duet (iOS, אנדרואיד, Mac) או נכנסים ל-claude.ai/duet","מחברים מייל, יומן וצ׳אטים","מגדירים על מה רוצים לשמוע ובאיזו תדירות"],ex:["תעדכן אותי רק על מיילים מהנהלת הרשת ועל שינויים במערכת השעות","תכין לי כל בוקר רשימה של מה שאני צריך לקרוא לפני הפגישות"],tip:"הזיכרון, הסקילים, הפלגינים והאפליקציות המחוברות מהחשבון שלכם עוברים אליו, כך שהוא מכיר את ההקשר מההודעה הראשונה.",deep:[
+  {t:"מה זה",b:"<p>סוכן עבודה יוזם באפליקציה נפרדת. מדברים איתו בשיחה אחת מתמשכת, כמו עם עמית לצוות, ואפשר לתת לו מטרות במקום שלבים.</p><ul><li>רץ כברירת מחדל על Claude Opus 5.5</li><li>יש לו מחשב ודפדפן משלו בענן, ולכן הוא ממשיך לעבוד כשאתם לא שם</li><li>משלים יותר שלבים בעצמו ומחזיר לכם עבודה לבדיקה, במקום רשימת צעדים</li><li>כשצריך החלטה, הוא מצרף המלצה</li></ul>"},
+  {t:"תדריך יומי",b:"<ul><li>תדריך בוקר קצר: סדרי עדיפויות, עדכונים מהלילה והכנה לפגישות</li><li>מסמכים לקרוא, משתתפי פגישות וסיכום של דיונים אחרונים</li><li>מסמן מה דחוף ומה יכול לחכות</li><li>מתריע מראש על התנגשויות ביומן ומציע לסדר</li><li>עוקב אחרי ערוצים, מסמן דברים דחופים גם אם לא תייגו אתכם, ועוקב אחרי התחייבויות שלכם, למשל עדכון שהבטחתם למנהל. לפעמים הוא גם מנסח לכם טיוטה</li></ul>"},
+  {t:"חיבורים",b:"<ul><li>מתחבר ליותר מ-15,000 קונקטורים ופלגינים</li><li>באתרים בלי קונקטור הוא משתמש בדפדפן משלו</li><li>שליטה במחשב ב-Mac, אם מפעילים אותה</li><li>גישת קריאה בלבד לקבצים שאתם בוחרים, אם רוצים</li><li>הזיכרון, הסקילים והפלגינים מהחשבון עוברים אליו</li></ul>"},
+  {t:"אישורים ובטיחות",b:"<ul><li>מכין טיוטות באפליקציות, ואתם מחליטים מה נשלח</li><li>אפשר לקבוע כללים קבועים, למשל לפרסם עדכונים בערוץ Slack מסוים בלי לשאול</li><li>תמיד מבקש אישור לפני פעולות מסוכנות כמו תשלומים ומחיקות</li><li>מנגנון בדיקה נפרד מוודא שפעולות חשובות תואמות את מה שביקשתם</li><li>אפשר לצפות בדפדפן שלו ולקחת שליטה בכל רגע, למשל כדי להתחבר לאתר. הוא לא רואה את הסיסמאות</li><li>אפשר למחוק את ההיסטוריה או לאפס את מה שהוא זוכר. הוא שואל לפני שהוא לומד את סגנון הכתיבה שלכם</li></ul>"},
+  {t:"Tasks ושילוב",b:"<ul><li>לשונית Tasks מרכזת משימות פעילות, שמורות וקודמות, ואפשר לכוון אותן תוך כדי</li><li>אפשר לפתוח מתוכו פרויקט או סשן של Claude Code ולבחור מה הוא רשאי לקרוא ולעשות</li><li>הוא שולח הודעות לסשנים של Claude Code ולפרויקטים, ועל בקשות משמעותיות הוא עדיין שואל</li></ul>"},
+  {t:"התחלה ומגבלות",b:"<ul><li>זמין בתוכניות Pro, Max, Ultra ו-Team ביותר מ-150 מדינות. עדיין לא באירופה (EEA), בבריטניה ובשווייץ</li><li>משתמש באותה מכסה של Claude ו-Claude Code. משימות מורכבות צורכות יותר</li><li>דוגמאות למשימות: ניהול יומן ומנהלה, דשבורדים, אב-טיפוס של אפליקציית ווב, תחזיות ומודלים פיננסיים</li><li>להתחלה: מורידים את האפליקציה, מחברים כלי עבודה ומגדירים מה רוצים לשמוע</li></ul>"}
+ ]},
+ {id:"code",l:5,t:"Code",name:"Claude Code",en:"Claude Code",m:["code","cmd"],w:"טרמינל, VS Code, לשונית Code בדסקטופ או claude.ai/code",what:"סוכן תכנות שעובד ישירות על פרויקט קוד: קורא את כל המאגר, עורך קבצים בכמה מקומות, מריץ פקודות ובדיקות, ועובד עם git ו-GitHub. אותו מנוע רץ בטרמינל, בעורכי קוד, באפליקציית הדסקטופ ובדפדפן.",when:["פרויקט עם הרבה קבצים ומאגר GitHub","פרסום ועדכון של אתרים ב-GitHub Pages","בניית אפליקציה למחשב, תיקון באגים, כתיבת בדיקות"],not:"אפליקציה של קובץ HTML אחד. צ׳אט וארטיפקט מספיקים ופשוטים יותר.",how:["מתקינים (לשונית ״התקנה״ למטה) או פותחים את לשונית Code באפליקציית הדסקטופ","נכנסים לתיקיית הפרויקט ומריצים claude","מתארים מה לבנות או לתקן, ומאשרים שינויים"],ex:["תוסיף לאפליקציית לוח המבחנים סינון לפי מורה ותעדכן את ה-README","תכתוב בדיקות למודול הציונים, תריץ אותן ותתקן מה שנכשל"],tip:"סקילים ופלגינים מהחשבון עובדים גם ב-Claude Code. כדי להשתמש בלשונית Code בדסקטופ עם חשבון claude.ai צריך מנוי בתשלום.",deep:[
+  {t:"איפה זה רץ",b:"<ul><li><b>טרמינל (CLI):</b> הגרסה המלאה ביותר</li><li><b>VS Code ו-Cursor:</b> תוסף שמראה שינויים בתוך העורך</li><li><b>JetBrains:</b> פלגין ל-IntelliJ, PyCharm, WebStorm ודומיהם</li><li><b>אפליקציית הדסקטופ:</b> לשונית Code. רואים שינויים בצורה ויזואלית, מריצים כמה סשנים במקביל ומתזמנים משימות</li><li><b>ווב ונייד:</b> claude.ai/code. מתאים למשימות ארוכות ולמאגרים שאין לכם במחשב</li></ul>"},
+  {t:"התקנה",b:"<p>Mac, Linux או WSL:</p><div class='ex cmd'><p>curl -fsSL https://claude.ai/install.sh | bash</p><button class='cp' data-c='curl -fsSL https://claude.ai/install.sh | bash'>העתקה</button></div><p>Windows PowerShell:</p><div class='ex cmd'><p>irm https://claude.ai/install.ps1 | iex</p><button class='cp' data-c='irm https://claude.ai/install.ps1 | iex'>העתקה</button></div><p>אחר כך פותחים טרמינל חדש, נכנסים לתיקיית הפרויקט ומפעילים. בפעם הראשונה הוא מבקש להתחבר:</p><div class='ex cmd'><p>cd my-project && claude</p><button class='cp' data-c='cd my-project && claude'>העתקה</button></div><p>בדיקה שההתקנה עבדה: <code>claude --version</code></p>"},
+  {t:"CLAUDE.md",b:"<p>קובץ הוראות בשורש הפרויקט ש-Claude Code קורא בתחילת כל סשן. כותבים בו כללי קוד, החלטות ארכיטקטורה, ספריות מועדפות ורשימת בדיקות. Claude גם שומר לבד תובנות בין סשנים (auto memory).</p><p>הפקודה <code>/init</code> יוצרת קובץ התחלתי. דוגמה לפרויקטים של רשת:</p><div class='ex'><p>כל אפליקציה בקובץ HTML אחד, עברית RTL, מתמטיקה LTR. פרסום ב-GitHub Pages. בלי ספריות חיצוניות אם אפשר.</p><button class='cp' data-c='כל אפליקציה בקובץ HTML אחד, עברית RTL, מתמטיקה LTR. פרסום ב-GitHub Pages. בלי ספריות חיצוניות אם אפשר.'>העתקה</button></div>"},
+  {t:"שליטה ובטיחות",b:"<ul><li><b>אישורים:</b> כברירת מחדל Claude מבקש אישור לפני עריכת קבצים והרצת פקודות</li><li><b>מצב תכנון (Plan mode):</b> Claude מציג תוכנית לפני שהוא נוגע בקבצים. עוברים אליו ובין שאר המצבים עם Shift+Tab</li><li><b>עצירה וחזרה:</b> Esc עוצר את Claude. Esc פעמיים מחזיר לנקודה קודמת</li><li><b>פקודות שימושיות:</b> <code>/model</code> להחלפת מודל, <code>/clear</code> לשיחה נקייה, <code>/compact</code> לקיצור שיחה ארוכה, <code>/resume</code> לחזרה לסשן קודם</li></ul>"},
+  {t:"הרחבות",b:"<ul><li><b>סקילים:</b> תהליכים קבועים שמפעילים בשם, כמו <code>/review-pr</code></li><li><b>Hooks:</b> פקודות שרצות לפני או אחרי פעולות של Claude, למשל עיצוב קוד אוטומטי אחרי כל עריכה</li><li><b>MCP:</b> חיבור לכלים כמו Google Drive, Jira או Slack</li><li><b>סוכני-משנה:</b> כמה סוכנים שעובדים במקביל על חלקים שונים של משימה</li><li><b>CLI:</b> אפשר לשרשר אותו לפקודות אחרות עם <code>claude -p</code></li></ul>"},
+  {t:"מכל מקום ותזמון",b:"<ul><li><b>Remote Control:</b> ממשיכים סשן מקומי מהטלפון או מדפדפן</li><li><b>מהענן למחשב:</b> מתחילים משימה בווב או בנייד וממשיכים בטרמינל עם <code>claude --teleport</code></li><li><b>לדסקטופ:</b> <code>/desktop</code> מעביר את הסשן לאפליקציה</li><li><b>תזמון:</b> משימות מתוזמנות בענן רצות גם כשהמחשב כבוי. יוצרים אותן מהווב, מהדסקטופ או עם <code>/schedule</code></li><li><b>GitHub Actions:</b> סקירת קוד אוטומטית ומיון issues</li></ul>"}
+ ]}
+];
+const S=[
+ {id:"account",he:"חשבון",en:"Account",d:"השם, האימייל ודרך ההתחברות.",r:[["Display name","השם ש-Claude משתמש בו ושמופיע בממשק",""],["Sign-in methods","הוספת דרך התחברות או שינוי סיסמה",""],["Sessions","ניתוק מכשירים אחרים מהחשבון","כשמכשיר אבד"]]},
+ {id:"billing",he:"חיוב",en:"Billing",d:"התוכנית, אמצעי התשלום והחשבוניות.",r:[["Plan","Free, Pro, Max, Ultra. כאן משדרגים, מורידים או מבטלים","לפי השימוש"],["Payment method","אמצעי התשלום",""],["Invoices","היסטוריית חשבוניות",""]]},
+ {id:"usage",he:"שימוש",en:"Usage",d:"כמה מהמכסה נוצל ומתי היא מתאפסת. אין כאן מה לשנות, רק לבדוק.",r:[["Current session","המכסה הקצרה, שמתחילה מההודעה הראשונה","לבדוק לפני משימה כבדה"],["This week","המכסה השבועית ומתי היא מתאפסת",""],["Usage credits","קנייה של שימוש נוסף כשהמכסה נגמרת","off"],["By product","פילוח השימוש בין צ׳אט, Claude Code ומשימות","מראה מה צורך הכי הרבה"]]},
+ {id:"appearance",he:"מראה",en:"Appearance",d:"איך הממשק נראה.",r:[["Theme","מערכת, בהיר או כהה",""],["Interface font / Response font","פונט הממשק ופונט התשובות",""],["Transcript width","רוחב עמודת השיחה","רחב במסך גדול"],["Motion / Contrast","הפחתת תנועה והגברת ניגודיות","לפי הצורך"],["Dynamic conversations","טוען רק חלק משיחות ארוכות, ומאיץ אותן","on, אלא אם משתמשים בקורא מסך"]]},
+ {id:"yourclaude",he:"Your Claude",en:"Instructions & memory",d:"ההוראות האישיות והזיכרון. זה האזור החשוב ביותר להתאמה אישית.",r:[["Instructions","טקסט חופשי עם כללים שחלים בכל שיחה: מי אתם, טון, אורך, שפה","למלא"],["Search and reference chats","Claude יכול לחפש בשיחות קודמות","on"],["Generate memory from chats","Claude בונה זיכרון מהשיחות","on"],["Include sensitive topics in memory","האם לשמור גם נושאים רגישים","off"],["Memory","Open: רואים, עורכים ומוחקים זיכרונות",""],["Import memory","ייבוא זיכרון מכלי AI אחר","פעם אחת, אם עברתם"]]},
+ {id:"capabilities",he:"יכולות",en:"Capabilities",d:"מה Claude רשאי לייצר ולעשות. כאן נמצאות רוב ההחלטות החשובות.",r:[["Artifacts","פתיחת קוד, מסמכים ועיצובים בחלון צד","on"],["Charts and diagrams","גרפים ותרשימים בתוך השיחה","on"],["Create and edit files","קבצים להורדה: מסמכים, גיליונות, מצגות, PDF. סקילים דורשים אותה","on"],["Design systems","צבעים ופונטים שמורים לעיצוב","לפי הצורך"],["Voice","שפה, סגנון ומהירות של הקול",""],["Claude in Chrome","התוסף לכרום והרשאות לאתרים","on אם מותקן"],["Enable computer use","שליטה במסך ובאפליקציות במחשב","off עד שצריך"],["Preferred browser","באיזה דפדפן Claude מתחיל לעבוד",""],["Suggest connectors","Claude מציע קונקטור כשהוא יכול לעזור","on"]]},
+ {id:"notifications",he:"התראות",en:"Notifications",d:"על מה מקבלים התראה בטלפון ובמייל.",r:[["Push: Finished responses","כשתשובה ארוכה הסתיימה","on"],["Push: Scheduled tasks","כשמשימה מתוזמנת רצה","on"],["Push: Code sessions","עדכונים ובקשות אישור מ-Claude Code","on אם משתמשים"],["Email: Comments on your artifacts","כשמישהו מגיב על ארטיפקט ששיתפתם","on"],["Email: Artifacts shared with you","כשמשתפים איתכם ארטיפקט","on"]]},
+ {id:"privacy",he:"פרטיות",en:"Privacy",d:"מה נשמר, מה משותף ומה משמש לאימון.",r:[["Help improve our AI models","האם השיחות ישמשו לאימון מודלים","החלטה אישית; לחומר של תלמידים, לשקול off"],["Location metadata","מיקום ברמת עיר או אזור, לתשובות מקומיות","לפי הצורך"],["Export data","ייצוא כל המידע שלכם","פעם בכמה זמן"],["Shared chats / artifacts / files","Manage: רואים מה שיתפתם ומבטלים שיתוף","לבדוק מדי פעם"],["Delete sessions stored by Anthropic","מחיקה לצמיתות של סשנים שמורים","זהירות: אין חזרה"]]},
+ {id:"wellbeing",he:"רווחה",en:"Wellbeing",d:"כלים לשימוש מאוזן ב-Claude. האפשרויות כאן משתנות מעדכון לעדכון.",r:[["Break reminders","תזכורות להפסקה בשימוש ממושך","לפי הצורך"],["Goals","מה אתם רוצים להשיג עם Claude",""]]},
+ {id:"customize",he:"Customize",en:"Skills · Connectors · Plugins",d:"עמוד נפרד בתפריט הצדדי, לא בחלון ההגדרות. כאן מנהלים את כל ההרחבות.",r:[["Skills","כל הסקילים: הפעלה, כיבוי והעלאה",""],["Connectors","הקונקטורים המחוברים והוספת חדשים",""],["Plugins","הפלגינים המותקנים, מאגרים ו-Browse plugins",""],["Add","Upload plugin, Add custom connector, Create a plugin, Create with Claude, Add marketplace",""]]},
+ {id:"code",he:"Code",en:"Claude Code",d:"הגדרות של Claude Code בתוך האפליקציה.",r:[["Shared Code sessions","ניהול סשנים ששיתפתם",""],["Switch models in Claude Code","החלפת מודל אוטומטית כשהודעה מסומנת","לפי ברירת המחדל"],["Session storage","סשנים שמורים בענן ומחיקתם",""]]},
+ {id:"desktopapp",he:"אפליקציית דסקטופ",en:"Desktop app",d:"הגדרות של האפליקציה במחשב בלבד.",r:[["Run on startup","פתיחה אוטומטית עם הדלקת המחשב","off"],["Quick access / Dictation shortcut","קיצורי מקשים לפתיחה מהירה ולהכתבה","להגדיר אחד"],["Keep computer awake","מונע שינה בזמן ש-Claude עובד","on במשימות ארוכות"],["Trusted folders","תיקיות ש-Claude רשאי לעבוד עליהן","רק מה שצריך"],["Open links in built-in browser","קישורים נפתחים בדפדפן המובנה",""],["Storage","איפה נשמרים קבצים שמורידים",""]]}
+];
+const G=[
+ {t:"מידע עדכני מהאינטרנט",f:"search",w:"Claude מחפש לבד כשצריך ומצרף מקורות."},
+ {t:"סקירה מעמיקה עם מקורות",f:"research",w:"Research מריץ עשרות חיפושים וכותב דוח מסודר."},
+ {t:"מסמך, מצגת או גיליון לשמור",f:"types",w:"לסוגי התוצרים המוכנים יש עורך משלהם וייצוא ל-Word, PowerPoint ו-Excel."},
+ {t:"אפליקציה, משחק או כלי קטן",f:"artifacts",w:"ארטיפקט HTML עם קישור שאפשר לשתף."},
+ {t:"פוסטר, הזמנה או עיצוב",f:"design",w:"קנבס Design בנוי בדיוק לזה."},
+ {t:"כלי מוכן ששיתפו אחרים",f:"explore",w:"ב-Explore מוצאים ארטיפקט ומתאימים אותו עם Make your own."},
+ {t:"הקשר קבוע לנושא אחד",f:"projects",w:"פרויקט שומר קבצים והוראות לכל השיחות בנושא."},
+ {t:"ש-Claude יכיר אותי בכל שיחה",f:"memory",w:"הזיכרון שומר מי אתם ואיך אתם אוהבים לעבוד."},
+ {t:"שיטת עבודה קבועה בכל מקום",f:"skills",w:"סקיל הוא מתכון שעובד בכל שיחה, גם מחוץ לפרויקט."},
+ {t:"לעבוד עם הדרייב, המייל או היומן",f:"connectors",w:"קונקטור נותן ל-Claude גישה לאפליקציה."},
+ {t:"ערכה שלמה לשיתוף עם צוות",f:"plugins",w:"פלגין אורז סקילים, קונקטורים ופקודות יחד."},
+ {t:"לעבוד באתר שאין לו קונקטור",f:"browser",w:"Claude יעבוד באתר כמו אדם ויבקש אישור לפעולות רגישות."},
+ {t:"משהו שירוץ לבד כל שבוע",f:"scheduled",w:"משימה מתוזמנת רצה בזמן קבוע בלי שתבקשו."},
+ {t:"שמישהו יעקוב ויפנה אליי ראשון",f:"duet",w:"Duet עוקב אחרי המייל והיומן ומעדכן כשמשהו דורש תשומת לב."},
+ {t:"פרויקט קוד גדול עם מאגר",f:"code",w:"Claude Code עובד על כל המאגר, מריץ בדיקות ועובד עם GitHub."},
+ {t:"שיחה שלא תישמר",f:"incognito",w:"אינקוגניטו לא נשמר בהיסטוריה ולא בזיכרון."}
+];
+const FOUR=[
+ {id:"projects",big:"ידע",name:"פרויקט",q:"מה Claude יודע?",d:"קבצים והוראות על נושא אחד. חי רק בתוך הפרויקט."},
+ {id:"skills",big:"מתכון",name:"סקיל",q:"איך Claude עושה?",d:"שיטת עבודה למשימה מסוימת. עובד בכל שיחה."},
+ {id:"connectors",big:"מפתח",name:"קונקטור",q:"לאן Claude מגיע?",d:"גישה לאפליקציה חיצונית: דרייב, מייל, קנבה."},
+ {id:"plugins",big:"ערכה",name:"פלגין",q:"מה מתקינים יחד?",d:"כמה סקילים, קונקטורים ופקודות באריזה אחת."}
+];
+const CT=[
+ ["להעלות את תוכנית הלימודים פעם אחת","פרויקט","פרויקט ״מתמטיקה י׳ 3 יח״ל״"],
+ ["שכל משחק ייבנה באותו עיצוב","סקיל","סקיל ״משחקים לרשת אמית״"],
+ ["ש-Claude ימצא קבצים בדרייב","קונקטור","Google Drive"],
+ ["לתת לצוות את כל הכלים בהתקנה אחת","פלגין","ערכת ״צוות דיגיטלי״"]
+];
+const SC=[
+ {t:"אפליקציה לימודית לרשת",s:["skills","artifacts","code"]},
+ {t:"חוברת תרגול לבגרות",s:["projects","types"]},
+ {t:"מצגת לשיעור מחר",s:["types"]},
+ {t:"הערות לתעודה לכיתה שלמה",s:["skills","files"]},
+ {t:"כתבה שבועית על AI לעיתון בית הספר",s:["research","skills","scheduled"]},
+ {t:"כלי מוכן מ-Explore לחדר המורים",s:["explore","artifacts"]},
+ {t:"פוסטר לאירוע בית ספרי",s:["design","connectors"]},
+ {t:"מבחן חדש מקבצים ישנים",s:["connectors","types"]},
+ {t:"מעקב אחרי מיילים ופגישות",s:["duet"]}
+];
+const QZ=[
+ {q:"אתה בונה כל שבוע משחק חדש באותו עיצוב ובאותו מבנה. מה הכי מתאים?",o:["פרויקט","סקיל","צ׳אט אינקוגניטו"],a:1,e:"סקיל הוא מתכון לשיטת עבודה שחוזרת, והוא עובד בכל שיחה."},
+ {q:"רוצים ש-Claude ימצא מבחן ישן בגוגל דרייב שלך. מה צריך?",o:["קונקטור","פלגין בלבד","חשיבה מורחבת"],a:0,e:"קונקטור נותן ל-Claude גישה לאפליקציה חיצונית."},
+ {q:"כל השיחות על הכיתה צריכות את תוכנית הלימודים ואת ההוראות שלך. מה פותחים?",o:["משימה מתוזמנת","סקיל","פרויקט"],a:2,e:"פרויקט שומר קבצים והוראות לנושא אחד, לכל השיחות שבתוכו."},
+ {q:"מה מבדיל את Duet מצ׳אט רגיל?",o:["הוא פונה אליך ראשון ועוקב ברקע","הוא מהיר יותר","הוא כותב רק קוד"],a:0,e:"Duet הוא סוכן יוזם: עוקב אחרי השירותים המחוברים ומעדכן כשמשהו דורש תשומת לב."},
+ {q:"רוצים סיכום חדשות כל יום ראשון בבוקר, בלי לבקש כל פעם. מה מגדירים?",o:["זיכרון","משימה מתוזמנת","Research"],a:1,e:"משימה מתוזמנת רצה לבד בזמן קבוע."},
+ {q:"מה עושה הכפתור Make your own ב-Explore?",o:["מפרסם את הארטיפקט שלך","יוצר לך עותק פרטי לעריכה","מוחק את המקור"],a:1,e:"מקבלים עותק פרטי ואומרים ל-Claude מה לשנות."},
+ {q:"איפה כותבים הוראות קבועות שחלות על כל שיחה?",o:["Settings ← Your Claude ← Instructions","Customize ← Plugins","Settings ← Usage"],a:0,e:"Instructions ב-Your Claude חלות על כל השיחות."},
+ {q:"מה הקובץ ש-Claude Code קורא בתחילת כל סשן?",o:["SKILL.md","CLAUDE.md","README.md בלבד"],a:1,e:"CLAUDE.md בשורש הפרויקט מחזיק את הכללים וההחלטות של הפרויקט."}
+];
+
+/* schematic mockups, LTR like the real interface */
+const SN=["Account","Billing","Usage","Appearance","Your Claude","Capabilities","Notifications","Privacy","Wellbeing","Plugins","Code","Desktop app"];
+const R=(x,y,w,h,c,r=6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
+const T=(x,y,s,c="m-txt",a="start")=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const lines=(x,y,n,w)=>Array.from({length:n},(_,i)=>R(x,y+i*12,w-(i%3)*18,5,"m-bar",2)).join("");
+const side=sel=>{const it=[["newchat","+ New chat"],["search","Search"],["projects","Projects"],["artifacts","Artifacts"],["customize","Customize"]];return R(0,0,120,300,"m-side",0)+it.map((a,i)=>T(14,32+i*24,a[1])).join("")+T(14,166,"Recents","m-mut")+lines(14,176,5,90)+R(8,262,104,28,"m-box")+`<circle cx="24" cy="276" r="9" class="m-dot"/>`+T(26,280,"EE","m-mut","middle").replace('m-mut','m-txt')+T(40,280,"Eyez")};
+const composer=()=>R(150,200,310,76,"m-box",12)+T(166,226,"How can I help you today?","m-mut")+R(160,246,24,22,"m-win",6)+T(172,262,"+","m-txt","middle")+T(330,262,"Opus 5.5 ▾","m-txt")+R(408,246,22,22,"m-win",11)+R(434,246,22,22,"m-win",11);
+const SCR={
+ main:{d:()=>side()+T(305,120,"Good morning, Eyez","m-txt","middle").replace('m-txt"','m-txt" style="font-size:17px"')+composer()+R(440,10,28,24,"m-box",6)+T(454,27,"◌","m-txt","middle"),
+  h:{newchat:[8,18,104,22],projects:[8,66,104,22],customize:[8,114,104,22],profile:[8,262,104,28],model:[326,246,78,22],ghost:[440,10,28,24],composer:[150,200,310,76],voice:[408,246,22,22]}},
+ plus:{d:()=>side()+composer()+R(160,72,200,124,"m-win",10)+[["Add files or photos"],["Add folder"],["Research"],["Web search"],["Connectors"],["Memory  ●"]].map((a,i)=>T(174,94+i*19,a[0])).join(""),
+  h:{files:[164,80,192,20],folder:[164,99,192,20],research:[164,118,192,20],websearch:[164,137,192,20],connectors:[164,156,192,20]}},
+ settings:{d:()=>R(0,0,480,300,"m-side",0)+R(20,14,440,272,"m-win",12)+T(36,40,"Settings","m-txt").replace('m-txt"','m-txt" style="font-size:15px;font-weight:700"')+SN.map((n,i)=>T(40,66+i*18.2,n)).join("")+R(160,56,284,20,"m-box",4)+lines(160,90,12,270),
+  h:Object.fromEntries(S.map((s,i)=>[s.id,[32,53+i*18.2,116,18]]))},
+ customize:{d:()=>side()+T(140,32,"Customize","m-txt").replace('m-txt"','m-txt" style="font-size:16px;font-weight:700"')+R(400,16,64,26,"m-box",8)+T(432,34,"+ Add","m-txt","middle")+T(152,70,"Skills")+T(222,70,"Connectors")+T(316,70,"Plugins")+R(140,80,320,1,"m-bar",0)+[0,1,2,3,4,5].map(i=>R(140+(i%3)*108,96+Math.floor(i/3)*96,100,84,"m-box",10)+lines(150+(i%3)*108,112+Math.floor(i/3)*96,3,70)).join(""),
+  h:{skills:[144,54,58,24],connectors:[214,54,84,24],plugins:[308,54,62,24],add:[400,16,64,26]}},
+ artifact:{d:()=>R(0,0,190,300,"m-side",0)+lines(16,24,6,150)+R(14,236,162,50,"m-box",10)+R(196,8,276,284,"m-win",10)+T(212,32,"Artifact","m-txt")+R(410,16,52,24,"m-box",6)+T(436,33,"Share","m-txt","middle")+R(212,50,244,110,"m-box",8)+lines(212,174,8,230),
+  h:{panel:[196,8,276,284],share:[410,16,52,24]}},
+ explore:{d:()=>R(0,0,480,300,"m-side",0)+T(24,36,"Explore","m-txt").replace('m-txt"','m-txt" style="font-size:18px;font-weight:700"')+T(24,56,"Find artifacts people share and make your own","m-mut")+[0,1,2,3,4,5].map(i=>{const x=24+(i%3)*148,y=72+Math.floor(i/3)*112;return R(x,y,136,102,"m-win",10)+R(x+8,y+8,120,48,"m-box",6)+lines(x+8,y+64,1,90)+R(x+8,y+76,84,20,"m-box",6)+T(x+50,y+90,"Make your own","m-mut","middle")}).join(""),
+  h:{make:[32,148,84,20]}},
+ code:{d:()=>R(0,0,480,300,"m-side",0)+R(24,20,432,260,"m-win",10)+`<circle cx="42" cy="36" r="5" class="m-dot"/><circle cx="58" cy="36" r="5" class="m-bar"/><circle cx="74" cy="36" r="5" class="m-bar"/>`+R(24,52,432,1,"m-bar",0)+T(44,82,"$ cd my-project")+T(44,104,"$ claude")+T(44,134,"✻ Welcome to Claude Code","m-mut")+R(40,150,400,62,"m-box",8)+T(52,174,"> add a teacher filter to the exam board","m-txt")+T(52,198,"shift+tab: plan mode","m-mut")+lines(44,226,3,300),
+  h:{cmd:[40,90,130,22]}},
+ duet:{d:()=>R(0,0,480,300,"m-side",0)+R(170,8,140,284,"m-win",22)+T(240,36,"Claude Duet","m-txt","middle")+R(186,46,108,22,"m-box",11)+T(212,61,"Chat","m-txt","middle")+T(268,61,"Tasks","m-mut","middle")+R(186,80,108,96,"m-box",10)+T(196,98,"Morning brief","m-txt")+lines(196,108,5,88)+R(206,186,88,34,"m-box",10)+lines(214,196,2,70)+R(186,262,108,20,"m-box",10),
+  h:{brief:[186,80,108,96],tasks:[242,48,52,20]}},
+ browser:{d:()=>R(0,0,480,300,"m-side",0)+R(10,10,460,280,"m-win",10)+R(24,22,300,22,"m-box",11)+T(36,37,"school-portal.example","m-mut")+lines(28,64,12,250)+R(330,52,134,232,"m-box",8)+T(342,72,"Claude","m-txt")+lines(342,84,6,110)+R(338,250,118,26,"m-win",8),
+  h:{panel:[330,52,134,232]}}
+};
+function mock(s,t){const sc=SCR[s],h=sc.h[t];let hi="";if(h){const[x,y,w,ht]=h;const cx=x+w,cy=y+ht/2;hi=`<rect x="${x-3}" y="${y-3}" width="${w+6}" height="${ht+6}" rx="8" class="m-hi"/><circle cx="${Math.min(cx,470)}" cy="${cy}" r="6" class="m-dot"/><circle cx="${Math.min(cx,470)}" cy="${cy}" r="6" class="m-pulse"/>`}
+ return `<svg viewBox="0 0 480 300" dir="ltr" role="img" aria-label="איור של הממשק עם סימון המקום">${R(0,0,480,300,"m-win",10)}<g>${sc.d()}</g>${hi}</svg>`}
+
+const $=i=>document.getElementById(i);
+const byId=Object.fromEntries(F.map(f=>[f.id,f]));
+const layerOf=n=>L.find(x=>x.n===n);
+let done={};try{done=JSON.parse(localStorage.getItem("cm-done")||"{}")}catch(e){}
+let cur="skills",dtab=0;
+
+function drawBuilding(){
+  $("building").innerHTML='<div class="roof"><span>↑ Claude עובד יותר לבד</span><span>קומה 5</span></div>'+[...L].reverse().map(l=>`<div class="layer"><div class="lh" style="background:${l.c}"><b>${l.n}</b><span>${l.name}</span><small>${l.sub}</small></div>${F.filter(f=>f.l===l.n).map(f=>`<button class="tile${done[f.id]?" done":""}" data-f="${f.id}" aria-pressed="${f.id===cur}"><span class="dn"></span><b>${f.t}</b><small>${f.en.split(" ·")[0]}</small></button>`).join("")}</div>`).join("")+'<div class="roof"><span>↓ מתחילים כאן</span><span>קומה 1</span></div>';
+}
+function prog(){const n=F.filter(f=>done[f.id]).length;$("ptxt").textContent=`${n} מתוך ${F.length} נלמדו`;$("pfill").style.width=(n/F.length*100)+"%"}
+function deepHtml(f){if(!f.deep)return"";return `<div class="deep"><h4>מדריך מעמיק</h4><div class="dtabs" role="tablist">${f.deep.map((d,i)=>`<button role="tab" data-dt="${i}" aria-selected="${i===dtab}">${d.t}</button>`).join("")}</div><div class="dpane">${f.deep[dtab].b}</div></div>`}
+function show(id,scroll){
+  const f=byId[id];if(!f)return;if(id!==cur)dtab=0;cur=id;
+  const l=layerOf(f.l);
+  $("cardwrap").innerHTML=`<article class="card" id="card"><div class="hd"><span class="tag" style="background:${l.c}">קומה ${l.n} · ${l.name}</span><span class="en">${f.en}</span></div><h3>${f.name}</h3><p class="what">${f.what}</p><figure class="mock">${mock(f.m[0],f.m[1])}<figcaption><b>איפה: ${f.w}</b><span>איור להמחשה</span></figcaption></figure><div class="two"><div><h4>מתי כדאי</h4><ul>${f.when.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>מתי לא</h4><p style="margin:0">${f.not}</p></div></div><div class="sec"><h4>איך נכנסים</h4><ol>${f.how.map(x=>`<li>${x}</li>`).join("")}</ol></div><div class="sec"><h4>דוגמאות לבקשה</h4>${f.ex.map(x=>`<div class="ex"><p>${x}</p><button class="cp" data-c="${x.replace(/"/g,"&quot;")}">העתקה</button></div>`).join("")}</div><div class="tip"><b>טיפ:</b> ${f.tip}</div>${deepHtml(f)}<div class="foot"><button class="btn${done[id]?" ghost":""}" id="mark">${done[id]?"סומן כנלמד ✓":"סמן כנלמד"}</button><button class="btn ghost" id="next">ליכולת הבאה ←</button></div></article>`;
+  document.querySelectorAll(".tile").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===id));
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  if(scroll)$("cardwrap").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function goFeature(id){show(id,false);$("map").scrollIntoView({behavior:"smooth"});setTimeout(()=>{if(innerWidth<=1100)$("cardwrap").scrollIntoView({behavior:"smooth"})},350)}
+async function copy(btn,t){try{await navigator.clipboard.writeText(t);btn.textContent="הועתק"}catch(err){const r=document.createRange();r.selectNodeContents(btn.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent="סומן, העתיקו"}setTimeout(()=>btn.textContent="העתקה",1600)}
+
+$("building").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)show(b.dataset.f,innerWidth<=1100)});
+$("cardwrap").addEventListener("click",e=>{
+  const c=e.target.closest(".cp");if(c){copy(c,c.dataset.c);return}
+  const d=e.target.closest("[data-dt]");if(d){dtab=+d.dataset.dt;const f=byId[cur];e.target.closest(".deep").outerHTML=deepHtml(f);return}
+  if(e.target.id==="mark"){done[cur]=!done[cur];try{localStorage.setItem("cm-done",JSON.stringify(done))}catch(err){}drawBuilding();prog();show(cur)}
+  if(e.target.id==="next"){const i=F.findIndex(f=>f.id===cur);show(F[(i+1)%F.length].id,innerWidth<=1100)}
+});
+$("q").addEventListener("input",()=>{
+  const v=$("q").value.trim().toLowerCase();let any=0,first=null;
+  document.querySelectorAll(".tile").forEach(c=>{const f=byId[c.dataset.f];const hit=!v||(f.name+" "+f.t+" "+f.en+" "+f.what+" "+f.when.join(" ")).toLowerCase().includes(v);c.classList.toggle("dim",!hit);if(hit){any++;first=first||c.dataset.f}});
+  $("nores").style.display=any?"none":"block";
+  if(v&&first)show(first);
+});
+
+let sel="yourclaude";
+function drawSettings(){
+  $("slist").innerHTML=S.map(s=>`<button role="tab" data-s="${s.id}" aria-selected="${s.id===sel}">${s.he}${s.he!==s.en?`<small>${s.en}</small>`:""}</button>`).join("");
+  const s=S.find(x=>x.id===sel);
+  const tag=r=>!r?"":`<span class="rec${/^on/.test(r)?" on":/^off/.test(r)?" off":""}">${r.replace(/^on/,"להפעיל").replace(/^off/,"לכבות")}</span>`;
+  $("sbody").innerHTML=`<h3>${s.he}</h3><p class="sp">${s.d}</p><figure class="mock" style="margin:0 0 16px;max-width:560px">${(s.id==="customize"?mock("customize","skills"):mock("settings",s.id))}<figcaption><b>${s.id==="customize"?"תפריט צדדי ← Customize":"Settings ← "+SN[S.indexOf(s)]}</b><span>איור להמחשה</span></figcaption></figure><div class="scroll"><table class="stack"><thead><tr><th>אפשרות</th><th>מה זה עושה</th><th>המלצה</th></tr></thead><tbody>${s.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${tag(r[2])}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("slist").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){sel=b.dataset.s;drawSettings()}});
+
+let gsel=0;
+function drawGoals(){
+  $("goals").innerHTML=G.map((g,i)=>`<button class="goal" data-g="${i}" aria-pressed="${i===gsel}">${g.t}</button>`).join("");
+  const g=G[gsel],f=byId[g.f];
+  $("ans").innerHTML=`<div><b>${f.name}</b><p>${g.w}</p></div><button class="btn" data-go="${f.id}">לכרטיס המלא</button>`;
+}
+$("goals").addEventListener("click",e=>{const b=e.target.closest(".goal");if(b){gsel=+b.dataset.g;drawGoals()}});
+$("ans").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goFeature(b.dataset.go)});
+
+$("four").innerHTML=FOUR.map(x=>`<div class="f4"><div class="big">${x.big}</div><h3>${x.name}</h3><div class="q">${x.q}</div><p>${x.d}</p><button class="btn ghost" data-go="${x.id}">לכרטיס</button></div>`).join("");
+$("four").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goFeature(b.dataset.go)});
+$("ctab").innerHTML=CT.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+$("scs").innerHTML=SC.map(s=>`<div class="sc"><h3>${s.t}</h3><div class="steps">${s.s.map(id=>`<button data-go="${id}">${byId[id].t}</button>`).join("<span>+</span>")}</div></div>`).join("");
+$("scs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goFeature(b.dataset.go)});
+
+let qi=0,score=0,answered=false;
+function drawQ(){
+  if(qi>=QZ.length){$("qz").innerHTML=`<div class="qn">סיום</div><h3>ענית נכון על ${score} מתוך ${QZ.length}</h3><p>${score===QZ.length?"מצוין, ההבדלים ברורים לך.":"שווה לחזור לכרטיסים של הכלים שהתבלבלת בהם."}</p><div class="qnav"><button class="btn" id="qr">שוב מההתחלה</button></div>`;return}
+  const q=QZ[qi];answered=false;
+  $("qz").innerHTML=`<div class="qn">שאלה ${qi+1} מתוך ${QZ.length}</div><h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="qnav"><button class="btn" id="qn" disabled>לשאלה הבאה</button></div>`;
+}
+$("qz").addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&!answered){answered=true;const q=QZ[qi],i=+o.dataset.o;if(i===q.a)score++;
+    document.querySelectorAll(".opt").forEach((b,k)=>{if(k===q.a)b.classList.add("ok");else if(k===i)b.classList.add("bad")});
+    $("fb").textContent=(i===q.a?"נכון. ":"לא בדיוק. ")+q.e;$("qn").disabled=false;return}
+  if(e.target.id==="qn"){qi++;drawQ()}
+  if(e.target.id==="qr"){qi=0;score=0;drawQ()}
+});
+
+function fromHash(){const h=location.hash.slice(1);if(byId[h]){show(h);return true}return false}
+addEventListener("hashchange",()=>{if(fromHash())$("cardwrap").scrollIntoView({behavior:"smooth"})});
+drawBuilding();prog();drawSettings();drawGoals();drawQ();
+if(!fromHash())show(cur);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
